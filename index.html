@@ -97,7 +97,7 @@
 
   /* вкладки «Доставка» и «Связь» */
   .text { white-space: pre-line; line-height: 1.5; }
-  .big { display: block; width: 100%; padding: 13px; border-radius: 12px; background: var(--accent); color: var(--accent-text); font-weight: 700; margin-top: 10px; text-align: center; }
+  .big { display: block; text-decoration: none; box-sizing: border-box; width: 100%; padding: 13px; border-radius: 12px; background: var(--accent); color: var(--accent-text); font-weight: 700; margin-top: 10px; text-align: center; }
   .big.alt { background: var(--card); color: var(--text); }
 
   /* карточка товара */
@@ -330,9 +330,10 @@ function contactView() {
   const open = url => inTelegram ? (url.startsWith("https://t.me/") ? tg.openTelegramLink(url) : tg.openLink(url)) : window.open(url, "_blank");
   return [el("div", { class: "page" }, el("h2", {}, "💬 " + T("contact_title")),
     el("div", { class: "box" }, T("contact_text"),
-      raw.contact ? el("button", { class: "big", onclick: () => open(`https://t.me/${raw.contact}`) }, T("write_us")) : null,
-      el("button", { class: "big" + (raw.contact ? " alt" : ""), onclick: () => inTelegram ? tg.close() : open(`https://t.me/${raw.bot}`) }, T("to_bot")),
-      raw.instagram ? el("button", { class: "big alt", onclick: () => open(raw.instagram) }, T("instagram")) : null))];
+      raw.phone ? el("a", { class: "big", href: "tel:" + raw.phone.replace(/[^\d+]/g, "") }, `${T("call")}: ${raw.phone_pretty || raw.phone}`) : null,
+      raw.contact ? el("button", { class: "big alt", onclick: () => open(`https://t.me/${raw.contact}`) }, T("write_us")) : null,
+      raw.instagram ? el("button", { class: "big alt", onclick: () => open(raw.instagram) }, "📷 " + (raw.instagram_name || "Instagram")) : null,
+      el("button", { class: "big alt", onclick: () => inTelegram ? tg.close() : open(`https://t.me/${raw.bot}`) }, T("to_bot"))))];
 }
 
 // --- карточка товара ---
