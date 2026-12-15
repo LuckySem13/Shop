@@ -98,7 +98,10 @@
   /* вкладки «Доставка» и «Связь» */
   .text { white-space: pre-line; line-height: 1.5; }
   .big { display: block; text-decoration: none; box-sizing: border-box; width: 100%; padding: 13px; border-radius: 12px; background: var(--accent); color: var(--accent-text); font-weight: 700; margin-top: 10px; text-align: center; }
-  .big.alt { background: var(--bg); color: var(--text); border: 1px solid rgba(154, 115, 73, .35); }
+  .with-icon { display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .ig { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; flex: none;
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+  .big.alt {background: var(--bg); color: var(--text); border: 1px solid rgba(154, 115, 73, .35); }
 
   /* карточка товара */
   .sheet-bg { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; }
@@ -323,6 +326,14 @@ function continueInChat() {
 }
 
 // --- доставка и связь ---
+function instagramIcon() {  // значок Instagram: камера на фирменном градиенте
+  const box = el("span", { class: "ig", "aria-hidden": "true" });
+  box.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2">' +
+    '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/>' +
+    '<circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg>';
+  return box;
+}
+
 function infoView() {
   return [el("div", { class: "page" }, el("h2", {}, "📍 " + T("info_title")), el("div", { class: "box text" }, T("info_text")))];
 }
@@ -332,7 +343,7 @@ function contactView() {
     el("div", { class: "box" }, T("contact_text"),
       raw.phone ? el("a", { class: "big", href: "tel:" + raw.phone.replace(/[^\d+]/g, "") }, `${T("call")}: ${raw.phone_pretty || raw.phone}`) : null,
       raw.contact ? el("button", { class: "big alt", onclick: () => open(`https://t.me/${raw.contact}`) }, T("write_us")) : null,
-      raw.instagram ? el("button", { class: "big alt", onclick: () => open(raw.instagram) }, "📷 " + (raw.instagram_name || "Instagram")) : null,
+      raw.instagram ? el("button", { class: "big alt with-icon", onclick: () => open(raw.instagram) }, instagramIcon(), raw.instagram_name || "Instagram") : null,
       el("button", { class: "big alt", onclick: () => inTelegram ? tg.close() : open(`https://t.me/${raw.bot}`) }, T("to_bot"))))];
 }
 
