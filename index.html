@@ -421,7 +421,6 @@ async function load() {
     return;
   }
   Object.assign(form, store.get("form", {}));
-  const ids = new Set(raw.products.map(p => p.id));
   for (const [id, q] of store.get("cart", [])) {
     const p = raw.products.find(x => x.id === id);
     if (p && p.stock) cart.set(id, Math.min(q, p.stock));
