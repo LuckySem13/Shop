@@ -188,7 +188,7 @@ function buyControl(p) {
 
 // --- верхняя панель ---
 function topBar() {
-  const tab = (id, icon) => el("button", { class: ui.tab === id ? "on" : "", onclick: () => { ui.tab = id; ui.view = "list"; render(); scrollTo(0, 0); } },
+  const tab = (id, icon) => el("button", { class: ui.tab === id ? "on" : "", onclick: () => { if (ui.tab === id && id === "shop") ui.view = "list"; ui.tab = id; render(); scrollTo(0, 0); } },
     icon + " " + T("tab_" + id));
   const sel = el("select", { class: "lang", "aria-label": "Language", onchange: e => setLang(e.target.value) },
     Object.keys(raw.langs).map(l => el("option", { value: l, selected: l === lang }, l.toUpperCase())));
