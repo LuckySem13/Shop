@@ -13,24 +13,45 @@
     --hint: var(--tg-theme-hint-color, #8a7a6a);
     --accent: #9a7349;
     --accent-text: #fff;
+    --danger: #c0392b;
     --radius: 14px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: var(--bg); color: var(--text);
          font: 15px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  button { font: inherit; border: 0; cursor: pointer; }
-  .hero { margin: 12px 12px 4px; aspect-ratio: 944 / 560; max-height: 220px; border-radius: var(--radius); overflow: hidden; background: #000; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { border: 0; cursor: pointer; background: none; }
+
+  /* верхняя панель */
+  .top { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 12px 8px;
+         display: flex; gap: 8px; align-items: center; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+  .tabs { display: flex; flex: 1; background: var(--card); border-radius: 12px; padding: 3px; gap: 3px; }
+  .tabs button { flex: 1; padding: 7px 4px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: var(--hint); }
+  .tabs button.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .lang { background: var(--card); border: 0; border-radius: 12px; padding: 8px 6px; font-weight: 700; font-size: 13px; }
+
+  .hero { margin: 10px 12px 2px; aspect-ratio: 944 / 560; max-height: 170px; border-radius: var(--radius); overflow: hidden; background: #000; }
   .hero img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; scrollbar-width: none; }
+
+  /* поиск и фильтры */
+  .tools { padding: 10px 12px 0; display: grid; gap: 8px; }
+  .search { width: 100%; padding: 11px 14px; border-radius: 12px; border: 0; background: var(--card); outline: none; }
+  .row2 { display: flex; gap: 8px; }
+  .row2 select { flex: 1; min-width: 0; padding: 9px 10px; border-radius: 12px; border: 0; background: var(--card); }
+  .toggle { padding: 9px 12px; border-radius: 12px; background: var(--card); white-space: nowrap; font-size: 13.5px; }
+  .toggle.on { background: var(--accent); color: var(--accent-text); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 0; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
-  .chip { white-space: nowrap; padding: 7px 14px; border-radius: 999px; background: var(--card); color: var(--text); }
+  .chip { white-space: nowrap; padding: 7px 14px; border-radius: 999px; background: var(--card); }
   .chip.on { background: var(--accent); color: var(--accent-text); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 4px 12px 110px; }
+
+  /* сетка товаров */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 12px 12px 110px; }
   .card { background: var(--card); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-  .pic { aspect-ratio: 3 / 4; background: #e7ddd0; display: grid; place-items: center; font-size: 42px; }
+  .pic { aspect-ratio: 3 / 4; background: #e7ddd0; display: grid; place-items: center; font-size: 42px; width: 100%; padding: 0; }
   .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .info { padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-  .name { font-weight: 600; }
+  .name { font-weight: 600; text-align: left; padding: 0; }
   .desc { color: var(--hint); font-size: 12.5px; white-space: pre-line; }
   .price { font-weight: 700; margin-top: auto; padding-top: 2px; }
   .add { width: 100%; padding: 9px; border-radius: 10px; background: var(--accent); color: var(--accent-text); font-weight: 600; }
@@ -39,75 +60,120 @@
   .stepper button { width: 38px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-text); font-size: 20px; line-height: 1; }
   .stepper button:disabled { opacity: .35; cursor: default; }
   .stepper span { font-weight: 700; min-width: 28px; text-align: center; }
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  .msg { text-align: center; color: var(--hint); padding: 50px 24px; }
+
+  /* нижняя кнопка */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
          background: linear-gradient(transparent, var(--bg) 30%); }
   .bar button { width: 100%; padding: 14px; border-radius: var(--radius); background: var(--accent); color: var(--accent-text);
                 font-weight: 700; font-size: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
-  .bar button:disabled { opacity: .6; }
-  .cart { padding: 12px 12px 140px; }
-  .cart h2 { margin: 4px 2px 12px; font-size: 20px; }
-  .row { display: flex; gap: 10px; align-items: center; background: var(--card); border-radius: var(--radius); padding: 8px; margin-bottom: 8px; }
-  .row .thumb { width: 56px; height: 70px; border-radius: 10px; overflow: hidden; background: #e7ddd0; flex: none; display: grid; place-items: center; font-size: 26px; }
-  .row .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .row .mid { flex: 1; min-width: 0; }
-  .row .stepper { width: 112px; flex: none; }
+
+  /* корзина и оформление */
+  .page { padding: 12px 12px 140px; }
+  .page h2 { margin: 4px 2px 12px; font-size: 20px; }
+  .back { color: var(--accent); padding: 4px 2px 10px; font-weight: 600; }
+  .line { display: flex; gap: 10px; align-items: center; background: var(--card); border-radius: var(--radius); padding: 8px; margin-bottom: 8px; }
+  .line .thumb { width: 56px; height: 70px; border-radius: 10px; overflow: hidden; background: #e7ddd0; flex: none; display: grid; place-items: center; font-size: 26px; }
+  .line .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .line .mid { flex: 1; min-width: 0; }
+  .line .stepper { width: 112px; flex: none; }
   .sum { color: var(--hint); font-size: 13px; }
   .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; padding: 10px 4px; }
   .hint { color: var(--hint); font-size: 13px; padding: 0 4px; }
-  .back { background: none; color: var(--accent); padding: 4px 2px 10px; font-weight: 600; }
-  .msg { text-align: center; color: var(--hint); padding: 60px 24px; }
-  .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: rgba(0,0,0,.82); color: #fff;
+  .box { background: var(--card); border-radius: var(--radius); padding: 12px; margin-bottom: 12px; }
+  .box .row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  .field { display: grid; gap: 6px; margin-bottom: 14px; }
+  .field label { font-weight: 600; font-size: 14px; }
+  .field input, .field textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid transparent; background: var(--card); outline: none; }
+  .field textarea { min-height: 72px; resize: vertical; }
+  .field.bad input { border-color: var(--danger); }
+  .err { color: var(--danger); font-size: 13px; }
+  .link { color: var(--accent); font-weight: 600; text-align: left; padding: 2px 0; font-size: 14px; }
+  .place { display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; background: var(--card); border: 2px solid transparent; text-align: left; width: 100%; }
+  .place.on { border-color: var(--accent); }
+  .place .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--hint); flex: none; }
+  .place.on .dot { border: 6px solid var(--accent); }
+  .notice { background: var(--card); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+
+  /* вкладки «Доставка» и «Связь» */
+  .text { white-space: pre-line; line-height: 1.5; }
+  .big { display: block; width: 100%; padding: 13px; border-radius: 12px; background: var(--accent); color: var(--accent-text); font-weight: 700; margin-top: 10px; text-align: center; }
+  .big.alt { background: var(--card); color: var(--text); }
+
+  /* карточка товара */
+  .sheet-bg { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; }
+  .sheet { background: var(--bg); width: 100%; max-height: 92vh; overflow-y: auto; border-radius: 18px 18px 0 0;
+           padding: 0 0 calc(16px + env(safe-area-inset-bottom)); }
+  .sheet .photo { background: #e7ddd0; aspect-ratio: 3 / 4; max-height: 58vh; width: 100%; display: grid; place-items: center; font-size: 64px; }
+  .sheet .photo img { width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .sheet .body { padding: 14px 16px 0; display: grid; gap: 8px; }
+  .sheet h3 { margin: 0; font-size: 20px; }
+  .sheet .p { font-size: 20px; font-weight: 800; }
+  .x { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 18px; }
+
+  .toast { position: fixed; left: 50%; bottom: 90px; z-index: 20; transform: translateX(-50%); background: rgba(0,0,0,.82); color: #fff;
            padding: 9px 14px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90%; text-align: center; }
   .toast.show { opacity: 1; }
 </style>
 </head>
 <body>
 <div id="app"><div class="msg">…</div></div>
+<div id="sheet"></div>
 <div class="toast" id="toast"></div>
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
+// Открыт кнопкой клавиатуры бота: только тогда страница может отправить заказ боту (sendData)
+const inTelegram = !!(tg && tg.platform && tg.platform !== "unknown");
+const canSend = inTelegram && !tg.initData;
 
-let data = null;              // каталог (catalog.json, его выкладывает бот)
-const cart = new Map();       // id товара -> количество
-let view = "shop", category = "all";
-const T = k => (data && data.texts[k]) || k;
+let raw = null, data = null, lang = "ru";
+const cart = new Map();                         // id товара -> количество
+const ui = { tab: "shop", view: "list", detail: null, q: "", sort: "default", stockOnly: false, category: "all" };
+const form = { name: "", phone: "", place: null, when: "", comment: "" };
+let errors = {};
+
+const T = (k, vars) => { let s = (data && data.texts[k]) || k; for (const v in vars || {}) s = s.replace("{" + v + "}", vars[v]); return s; };
 const money = n => n.toLocaleString("ru-RU").replace(/ /g, " ") + " " + data.currency;
 const byId = id => data.products.find(p => p.id === id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (k === "class") e.className = v;
+    else if (k === "value") e.value = v;
     else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
     else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
   }
-  for (const kid of kids.flat()) if (kid != null) e.append(kid);
+  for (const kid of kids.flat()) if (kid != null && kid !== false) e.append(kid);
   return e;
 }
 
 function toast(text) {
   const t = document.getElementById("toast");
   t.textContent = text; t.classList.add("show");
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2400);
 }
+function haptic(kind) { try { kind ? tg.HapticFeedback.notificationOccurred(kind) : tg.HapticFeedback.selectionChanged(); } catch (e) {} }
 
-function haptic() { try { tg && tg.HapticFeedback.selectionChanged(); } catch (e) {} }
-
+// --- корзина ---
 function setQty(p, qty) {
   if (qty > p.stock) { toast(T("max")); return; }
   if (qty <= 0) cart.delete(p.id); else cart.set(p.id, qty);
-  saveCart(); haptic(); render();
+  store.set("cart", [...cart]); haptic(); render();
 }
+function cartCount() { let n = 0; cart.forEach(q => n += q); return n; }
+function cartSum() { let s = 0; cart.forEach((q, id) => { const p = byId(id); if (p) s += p.price * q; }); return s; }
+function cartItems() { return [...cart].filter(([id]) => byId(id)); }
 
-function saveCart() {
-  try { localStorage.setItem("cart", JSON.stringify([...cart])); } catch (e) {}
+function picture(p, cls, onclick) {
+  return el("button", { class: cls, onclick, "aria-label": p.name },
+    p.photo ? el("img", { src: p.photo, loading: "lazy", alt: "" }) : "🗿");
 }
-
-function picture(p, cls) {
-  return el("div", { class: cls }, p.photo ? el("img", { src: p.photo, loading: "lazy", alt: "" }) : "🗿");
-}
-
 function stepper(p) {
   const q = cart.get(p.id) || 0;
   return el("div", { class: "stepper" },
@@ -115,87 +181,237 @@ function stepper(p) {
     el("span", {}, String(q)),
     el("button", { onclick: () => setQty(p, q + 1), disabled: q >= p.stock, "aria-label": "+" }, "+"));
 }
+function buyControl(p) {
+  if (!p.stock) return el("button", { class: "add", disabled: true }, T("out"));
+  return cart.get(p.id) ? stepper(p) : el("button", { class: "add", onclick: () => setQty(p, 1) }, T("add"));
+}
 
-function cartCount() { let n = 0; cart.forEach(q => n += q); return n; }
-function cartSum() { let s = 0; cart.forEach((q, id) => { const p = byId(id); if (p) s += p.price * q; }); return s; }
+// --- верхняя панель ---
+function topBar() {
+  const tab = (id, icon) => el("button", { class: ui.tab === id ? "on" : "", onclick: () => { ui.tab = id; ui.view = "list"; render(); scrollTo(0, 0); } },
+    icon + " " + T("tab_" + id));
+  const sel = el("select", { class: "lang", "aria-label": "Language", onchange: e => setLang(e.target.value) },
+    Object.keys(raw.langs).map(l => el("option", { value: l, selected: l === lang }, l.toUpperCase())));
+  return el("div", { class: "top" }, el("div", { class: "tabs" }, tab("shop", "🛍"), tab("info", "📍"), tab("contact", "💬")), sel);
+}
 
-function shopView() {
-  const items = data.products.filter(p => category === "all" || p.category === category);
-  const nodes = [el("div", { class: "hero" }, el("img", { src: "banner.jpg", alt: data.shop }))];
+// --- магазин ---
+function filtered() {
+  const q = ui.q.trim().toLowerCase();
+  let items = data.products.filter(p =>
+    (ui.category === "all" || p.category === ui.category) &&
+    (!ui.stockOnly || p.stock > 0) &&
+    (!q || (p.name + " " + p.description).toLowerCase().includes(q)));
+  const by = { price_asc: (a, b) => a.price - b.price, price_desc: (a, b) => b.price - a.price,
+               name: (a, b) => a.name.localeCompare(b.name, lang) }[ui.sort];
+  return by ? [...items].sort(by) : items;
+}
+
+function listView() {
+  const items = filtered();
+  const search = el("input", { class: "search", type: "search", placeholder: T("search"), value: ui.q,
+    oninput: e => { ui.q = e.target.value; renderGrid(); } });
+  const sort = el("select", { "aria-label": "Sort", onchange: e => { ui.sort = e.target.value; render(); } },
+    ["default", "price_asc", "price_desc", "name"].map(s => el("option", { value: s, selected: ui.sort === s }, T("sort_" + s))));
+  const nodes = [
+    el("div", { class: "hero" }, el("img", { src: "banner.jpg", alt: data.shop })),
+    el("div", { class: "tools" }, search, el("div", { class: "row2" }, sort,
+      el("button", { class: "toggle" + (ui.stockOnly ? " on" : ""), onclick: () => { ui.stockOnly = !ui.stockOnly; render(); } }, T("in_stock_only")))),
+  ];
   if (data.categories.length > 1) {
-    nodes.push(el("div", { class: "chips" },
-      [{ id: "all", name: T("all") }, ...data.categories].map(c =>
-        el("button", { class: "chip" + (c.id === category ? " on" : ""), onclick: () => { category = c.id; render(); } }, c.name))));
+    nodes.push(el("div", { class: "chips" }, [{ id: "all", name: T("all") }, ...data.categories].map(c =>
+      el("button", { class: "chip" + (c.id === ui.category ? " on" : ""), onclick: () => { ui.category = c.id; render(); } }, c.name))));
   }
-  nodes.push(el("div", { class: "grid" }, items.map(p => el("div", { class: "card" },
-    picture(p, "pic"),
+  nodes.push(el("div", { class: "grid", id: "grid" }, gridItems(items)));
+  return nodes;
+}
+
+function gridItems(items) {
+  if (!items.length) {
+    return el("div", { class: "msg", style: "grid-column: 1 / -1" }, T("nothing_found"), el("br"),
+      el("button", { class: "link", onclick: () => { Object.assign(ui, { q: "", stockOnly: false, category: "all" }); render(); } }, T("reset")));
+  }
+  return items.map(p => el("div", { class: "card" },
+    picture(p, "pic", () => openDetail(p)),
     el("div", { class: "info" },
-      el("div", { class: "name" }, p.name),
+      el("button", { class: "name", onclick: () => openDetail(p) }, p.name),
       p.description ? el("div", { class: "desc" }, p.description) : null,
       el("div", { class: "price" }, money(p.price)),
-      !p.stock ? el("button", { class: "add", disabled: true }, T("out"))
-        : cart.get(p.id) ? stepper(p)
-        : el("button", { class: "add", onclick: () => setQty(p, 1) }, T("add")))))));
-  if (cartCount()) {
-    nodes.push(el("div", { class: "bar" }, el("button", { onclick: () => { view = "cart"; render(); scrollTo(0, 0); } },
-      `🛒 ${T("cart")} · ${cartCount()} ${T("pcs")} · ${money(cartSum())}`)));
-  }
-  return nodes;
+      buyControl(p))));
+}
+
+function renderGrid() {  // при вводе в поиск обновляем только сетку, чтобы не терять фокус
+  const g = document.getElementById("grid");
+  if (g) g.replaceChildren(...[gridItems(filtered())].flat());
 }
 
 function cartView() {
-  const rows = [...cart].map(([id, q]) => byId(id)).filter(Boolean);
-  const nodes = [el("div", { class: "cart" },
-    el("button", { class: "back", onclick: goBack }, "‹ " + T("back")),
+  const rows = cartItems().map(([id]) => byId(id));
+  return [el("div", { class: "page" },
+    el("button", { class: "back", onclick: () => go("list") }, "‹ " + T("back")),
     el("h2", {}, T("cart")),
-    rows.length ? rows.map(p => el("div", { class: "row" },
-      picture(p, "thumb"),
+    rows.length ? rows.map(p => el("div", { class: "line" },
+      picture(p, "thumb", () => openDetail(p)),
       el("div", { class: "mid" }, el("div", { class: "name" }, p.name),
         el("div", { class: "sum" }, `${money(p.price)} × ${cart.get(p.id)} = ${money(p.price * cart.get(p.id))}`)),
       stepper(p))) : el("div", { class: "msg" }, T("empty")),
-    rows.length ? el("div", { class: "total" }, el("span", {}, T("total")), el("span", {}, money(cartSum()))) : null,
-    rows.length ? el("div", { class: "hint" }, T("hint")) : null)];
-  if (rows.length) {
-    nodes.push(el("div", { class: "bar" }, el("button", { onclick: checkout }, "✅ " + T("checkout"))));
-  }
-  return nodes;
+    rows.length ? el("div", { class: "total" }, el("span", {}, T("total")), el("span", {}, money(cartSum()))) : null)];
 }
 
-function goBack() { view = "shop"; render(); }
-
-function render() {
-  const app = document.getElementById("app");
-  app.replaceChildren(...(view === "cart" ? cartView() : shopView()));
-  if (tg) { view === "cart" ? tg.BackButton.show() : tg.BackButton.hide(); }
+function field(key, input, extra) {
+  return el("div", { class: "field" + (errors[key] ? " bad" : "") }, el("label", {}, T("f_" + key)), input, extra || null,
+    errors[key] ? el("div", { class: "err" }, errors[key]) : null);
 }
 
-// Корзину страница передаёт в бот, а он уже спрашивает имя, телефон и метро.
-// Из кнопки «Магазин» под полем ввода (клавиатура бота) — через sendData;
-// из кнопки у поля ввода слева (меню) sendData не работает — тогда ссылкой /start c<id>-<кол>_…
-function checkout() {
-  if (!tg || !tg.platform || tg.platform === "unknown") { toast(T("tg_only")); return; }
-  const items = [...cart].filter(([id]) => byId(id));
-  if (!items.length) return;
-  try { localStorage.removeItem("cart"); } catch (e) {}
-  if (!tg.initData) {                      // открыт кнопкой клавиатуры
-    tg.sendData(JSON.stringify({ items }));
-    return;
+function checkoutView() {
+  const items = cartItems();
+  const bind = key => e => { form[key] = e.target.value; if (key === "name" || key === "phone") store.set("form", { name: form.name, phone: form.phone }); };
+  const nodes = [
+    el("button", { class: "back", onclick: () => go("cart") }, "‹ " + T("cart")),
+    el("h2", {}, T("order_title")),
+    el("div", { class: "box" }, el("div", { class: "row" }, el("b", {}, T("your_order"))),
+      items.map(([id, q]) => el("div", { class: "row" }, el("span", {}, `${byId(id).name} × ${q}`), el("span", {}, money(byId(id).price * q)))),
+      el("div", { class: "row" }, el("b", {}, T("total")), el("b", {}, money(cartSum())))),
+  ];
+  if (!canSend) {
+    nodes.push(el("div", { class: "notice" }, T(inTelegram ? "chat_checkout" : "tg_only")));
+    return [el("div", { class: "page" }, nodes)];
   }
+  const phoneBtn = tg.isVersionAtLeast && tg.isVersionAtLeast("6.9") ? el("button", { class: "link", onclick: () =>
+    tg.requestContact((ok, res) => {
+      const num = ok && res && res.responseUnsafe && res.responseUnsafe.contact && res.responseUnsafe.contact.phone_number;
+      if (num) { form.phone = (num.startsWith("+") ? "" : "+") + num; store.set("form", { name: form.name, phone: form.phone }); errors.phone = null; render(); }
+    }) }, T("my_phone")) : null;
+  nodes.push(
+    field("name", el("input", { value: form.name, maxlength: 100, autocomplete: "name", oninput: bind("name") })),
+    field("phone", el("input", { value: form.phone, type: "tel", maxlength: 20, autocomplete: "tel", placeholder: "+994 50 123 45 67", oninput: bind("phone") }), phoneBtn),
+    el("div", { class: "field" }, el("label", {}, T("f_place")),
+      raw.places.map((pl, i) => el("button", { class: "place" + (form.place === i ? " on" : ""), onclick: () => { form.place = i; errors.place = null; render(); } },
+        el("span", { class: "dot" }), "📍 " + (pl[lang] || pl.ru))),
+      errors.place ? el("div", { class: "err" }, errors.place) : null),
+    field("when", el("input", { value: form.when, maxlength: 100, placeholder: T("when_ph"), oninput: bind("when") })),
+    field("comment", el("textarea", { maxlength: 400, placeholder: T("comment_ph"), oninput: bind("comment") }, form.comment)),
+    el("div", { class: "hint" }, T("privacy")));
+  return [el("div", { class: "page" }, nodes)];
+}
+
+function validate() {
+  errors = {};
+  if (form.name.trim().length < 2) errors.name = T("need_name");
+  if (!/^[0-9]{9,15}$/.test(form.phone.replace(/[\s()+\-]/g, ""))) errors.phone = T("need_phone");
+  if (form.place == null) errors.place = T("need_place");
+  return !Object.keys(errors).length;
+}
+
+function submitOrder() {
+  if (!validate()) { haptic("error"); render(); return; }
+  const payload = { items: cartItems(), name: form.name.trim(), phone: form.phone.trim(), place: form.place,
+                    when: form.when.trim(), comment: form.comment.trim(), total: cartSum(), lang };
+  store.set("cart", []);
+  haptic("success");
+  tg.sendData(JSON.stringify(payload));   // Telegram сам закроет магазин, заказ придёт в чат
+}
+
+function continueInChat() {
+  const items = cartItems();
+  if (!inTelegram) { toast(T("tg_only")); return; }
   const code = "c" + items.map(([id, q]) => `${id}-${q}`).join("_");
   if (code.length > 64) { toast(T("error")); return; }
+  store.set("cart", []);
   tg.openTelegramLink(`https://t.me/${data.bot}?start=${code}`);
   setTimeout(() => tg.close(), 300);
+}
+
+// --- доставка и связь ---
+function infoView() {
+  return [el("div", { class: "page" }, el("h2", {}, "📍 " + T("info_title")), el("div", { class: "box text" }, T("info_text")))];
+}
+function contactView() {
+  const open = url => inTelegram ? (url.startsWith("https://t.me/") ? tg.openTelegramLink(url) : tg.openLink(url)) : window.open(url, "_blank");
+  return [el("div", { class: "page" }, el("h2", {}, "💬 " + T("contact_title")),
+    el("div", { class: "box" }, T("contact_text"),
+      raw.contact ? el("button", { class: "big", onclick: () => open(`https://t.me/${raw.contact}`) }, T("write_us")) : null,
+      el("button", { class: "big" + (raw.contact ? " alt" : ""), onclick: () => inTelegram ? tg.close() : open(`https://t.me/${raw.bot}`) }, T("to_bot")),
+      raw.instagram ? el("button", { class: "big alt", onclick: () => open(raw.instagram) }, T("instagram")) : null))];
+}
+
+// --- карточка товара ---
+function openDetail(p) { ui.detail = p.id; renderSheet(); syncBack(); }
+function closeDetail() { ui.detail = null; renderSheet(); syncBack(); }
+function renderSheet() {
+  const box = document.getElementById("sheet");
+  const p = ui.detail != null && byId(ui.detail);
+  if (!p) { box.replaceChildren(); document.body.style.overflow = ""; return; }
+  document.body.style.overflow = "hidden";
+  const inCart = cart.get(p.id);
+  box.replaceChildren(el("div", { class: "sheet-bg", onclick: e => { if (e.target === e.currentTarget) closeDetail(); } },
+    el("div", { class: "sheet", style: "position: relative" },
+      el("button", { class: "x", onclick: closeDetail, "aria-label": T("close") }, "✕"),
+      el("div", { class: "photo" }, p.photo ? el("img", { src: p.photo, alt: p.name }) : "🗿"),
+      el("div", { class: "body" },
+        el("h3", {}, p.name),
+        p.description ? el("div", { class: "desc", style: "font-size: 14px" }, p.description) : null,
+        el("div", { class: "p" }, money(p.price)),
+        el("div", { class: "sum" }, p.stock ? T("in_stock_n", { n: p.stock }) : T("out")),
+        buyControl(p),
+        inCart ? el("button", { class: "big alt", onclick: () => { closeDetail(); go("cart"); } }, `🛒 ${T("in_cart")}: ${inCart} · ${T("cart")}`) : null))));
+}
+
+// --- навигация ---
+function go(view) { ui.view = view; errors = {}; render(); scrollTo(0, 0); }
+function goBack() {
+  if (ui.detail != null) return closeDetail();
+  if (ui.tab !== "shop") { ui.tab = "shop"; return render(); }
+  if (ui.view === "checkout") return go("cart");
+  if (ui.view === "cart") return go("list");
+}
+function syncBack() {
+  if (!tg) return;
+  const deep = ui.detail != null || ui.tab !== "shop" || ui.view !== "list";
+  deep ? tg.BackButton.show() : tg.BackButton.hide();
+}
+
+function bottomBar() {
+  if (ui.tab !== "shop" || !cartCount()) return null;
+  if (ui.view === "list") return el("div", { class: "bar" }, el("button", { onclick: () => go("cart") },
+    `🛒 ${T("cart")} · ${cartCount()} ${T("pcs")} · ${money(cartSum())}`));
+  if (ui.view === "cart") return el("div", { class: "bar" }, el("button", { onclick: () => go("checkout") }, "✅ " + T("checkout")));
+  if (ui.view === "checkout") {
+    return el("div", { class: "bar" }, canSend
+      ? el("button", { onclick: submitOrder }, `✅ ${T("confirm")} · ${money(cartSum())}`)
+      : el("button", { onclick: continueInChat }, "💬 " + T("continue_chat")));
+  }
+  return null;
+}
+
+function render() {
+  if (ui.tab === "shop" && ui.view !== "list" && !cartCount()) ui.view = "list";
+  const body = ui.tab === "info" ? infoView() : ui.tab === "contact" ? contactView()
+    : ui.view === "cart" ? cartView() : ui.view === "checkout" ? checkoutView() : listView();
+  document.getElementById("app").replaceChildren(topBar(), ...body, bottomBar() || "");
+  renderSheet(); syncBack();
+}
+
+// --- язык и загрузка ---
+function setLang(l) {
+  lang = l; store.set("lang", l);
+  document.documentElement.lang = l;
+  data = {
+    shop: raw.shop, bot: raw.bot, currency: raw.currency, texts: raw.texts[l],
+    categories: raw.categories.map(c => ({ id: c.id, name: c.names[l] || c.names.ru })),
+    products: raw.products.map(p => ({ ...p, name: p.names[l] || p.names.ru, description: p.descriptions[l] || p.descriptions.ru })),
+  };
+  render();
 }
 
 function pickLang(langs) {
   const fromUrl = new URLSearchParams(location.search).get("lang");
   const fromTg = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code;
-  for (const l of [fromUrl, fromTg, "ru"]) if (l && langs.includes(l)) return l;
+  for (const l of [store.get("lang"), fromUrl, fromTg, "ru"]) if (l && langs.includes(l)) return l;
   return langs[0];
 }
 
 async function load() {
-  let raw;
   try {
     const r = await fetch("catalog.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
@@ -204,22 +420,14 @@ async function load() {
     document.getElementById("app").replaceChildren(el("div", { class: "msg" }, "⚠️ Не удалось загрузить магазин / Mağaza yüklənmədi / The shop didn't load"));
     return;
   }
-  const lang = pickLang(Object.keys(raw.texts));
-  document.documentElement.lang = lang;
-  data = {
-    shop: raw.shop, bot: raw.bot, currency: raw.currency, texts: raw.texts[lang],
-    categories: raw.categories.map(c => ({ id: c.id, name: c.names[lang] || c.names.ru })),
-    products: raw.products.map(p => ({ ...p, name: p.names[lang] || p.names.ru,
-                                       description: p.descriptions[lang] || p.descriptions.ru })),
-  };
-  try {
-    for (const [id, q] of JSON.parse(localStorage.getItem("cart") || "[]")) {
-      const p = byId(id);
-      if (p && p.stock) cart.set(p.id, Math.min(q, p.stock));
-    }
-  } catch (e) {}
+  Object.assign(form, store.get("form", {}));
+  const ids = new Set(raw.products.map(p => p.id));
+  for (const [id, q] of store.get("cart", [])) {
+    const p = raw.products.find(x => x.id === id);
+    if (p && p.stock) cart.set(id, Math.min(q, p.stock));
+  }
   if (tg) tg.BackButton.onClick(goBack);
-  render();
+  setLang(pickLang(Object.keys(raw.texts)));
 }
 load();
 </script>
