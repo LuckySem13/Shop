@@ -416,6 +416,10 @@ async function load() {
     const r = await fetch("catalog.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     raw = await r.json();
+    // Каталог от старой версии бота: подставляем недостающее
+    raw.langs = raw.langs || Object.fromEntries(Object.keys(raw.texts).map(l => [l, l]));
+    raw.places = raw.places || [{ ru: "Метро «20 Января», у выхода", az: "«20 Yanvar» metrosu, çıxışda", en: "20 Yanvar metro station, at the exit" },
+                                { ru: "Метро «Мемар Аджеми», у выхода", az: "«Memar Əcəmi» metrosu, çıxışda", en: "Memar Ajami metro station, at the exit" }];
   } catch (e) {
     document.getElementById("app").replaceChildren(el("div", { class: "msg" }, "⚠️ Не удалось загрузить магазин / Mağaza yüklənmədi / The shop didn't load"));
     return;
